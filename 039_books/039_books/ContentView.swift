@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(ApplicationData.self) private var appData
+    @State private var searchTerm: String = ""
     
     var body: some View {
         NavigationStack {
@@ -25,7 +26,11 @@ struct ContentView: View {
                     }, label: { Image(systemName: "trash") })
                 }
             }
-        }
+        }.searchable(text: $searchTerm, prompt: Text("Insert Title"))
+            .onChange(of: searchTerm, initial: false) { old, value in
+                let search = value.trimmingCharacters(in: .whitespaces)
+                appData.filterValues(search: search)
+            }
     }
 }
 
